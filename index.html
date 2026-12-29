@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold_Engine (Old & New)</title>
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --card-white: #FFFFFF;
+      --gold-primary: #B8860B;
+      --gold-dark: #8B6508;
+      --gold-light: #F3E5AB;
+      --gold-soft: #FDF9EC;
+      --text-dark: #2C241B;
+      --text-muted: #6E6254;
+      --border-gold: #DFC98A;
+      --success-bg: #EBF7EE;
+      --success-border: #2E7D32;
+      --success-text: #1B5E20;
+      --danger-bg: #FDEDED;
+      --danger-border: #C62828;
+      --danger-text: #B71C1C;
+      --info-bg: #EEF4FB;
+      --info-border: #1565C0;
+      --info-text: #0D47A1;
+      --purple-bg: #F5EFFB;
+      --purple-border: #6A1B9A;
+      --purple-text: #4A148C;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Pyidaungsu", "Myanmar Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #3D311E 0%, #5A4625 100%);
+      color: #FFF8DC;
+      border-radius: 12px;
+      border-bottom: 4px solid var(--gold-primary);
+      box-shadow: 0 4px 14px rgba(61, 49, 30, 0.15);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      font-size: 0.92rem;
+      color: #E8D595;
+    }
+
+    .card {
+      background: var(--card-white);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(184, 134, 11, 0.08);
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      border-bottom: 2px solid var(--gold-light);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .input-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .input-grid, .input-grid-2 {
+        grid-template-columns: 1fr;
+      }
+      header h1 { font-size: 1.2rem; }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .input-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    input[type="number"], select {
+      padding: 11px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 8px;
+      background-color: var(--gold-soft);
+      color: var(--text-dark);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.18);
+      background-color: #FFFFFF;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-sync {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid var(--gold-primary);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-sync:hover, .btn-sync.active {
+      background: var(--gold-light);
+    }
+
+    .spec-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px dashed var(--gold-primary);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+
+    .purity-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--success-text);
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .scenario-box {
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border-left: 5px solid;
+    }
+
+    .scenario-box:last-child { margin-bottom: 0; }
+
+    .scenario-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .scenario-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .fair { background-color: var(--success-bg); border-color: var(--success-border); color: var(--success-text); }
+    .fair .badge { background-color: var(--success-border); color: #FFF; }
+
+    .benefit { background-color: var(--info-bg); border-color: var(--info-border); color: var(--info-text); }
+    .benefit .badge { background-color: var(--info-border); color: #FFF; }
+
+    .loss { background-color: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+    .loss .badge { background-color: var(--danger-border); color: #FFF; }
+
+    .custom-check { background-color: var(--purple-bg); border-color: var(--purple-border); color: var(--purple-text); }
+    .custom-check .badge { background-color: var(--purple-border); color: #FFF; }
+
+    .amount-row {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    .detail-text {
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+
+    .summary-table th, .summary-table td {
+      padding: 10px;
+      border: 1px solid var(--border-gold);
+      text-align: left;
+    }
+
+    .summary-table th {
+      background-color: var(--gold-soft);
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 16px 8px 28px;
+      border-top: 1px solid var(--border-gold);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Gold_Engine (Old & New)</h1>
+      <p>စနစ်ဟောင်း (16.606 g) ဖြင့် ဝယ်ထားသောရွှေကို အရည်အသွေး၊ အလျော့တွက်နှင့် ၁ ဂရမ်ဈေးပါ ထည့်သွင်းစစ်ဆေးရန်</p>
+    </header>
+
+    <section class="card">
+      <div class="card-title">၁။ အချက်အလက် ထည့်သွင်းရန် (Input)</div>
+
+      <div class="input-grid">
+        <div class="form-group">
+          <label for="kyatWeight">လက်ထဲရှိ ရွှေအလေးချိန် (စနစ်ဟောင်း ကျပ်သား)</label>
+          <input type="number" id="kyatWeight" value="1" step="0.01" min="0.01">
+          <span class="input-hint">ဥပမာ - ၁ ကျပ်သား (1)၊ ၅ မူး (0.5)</span>
+        </div>
+
+        <div class="form-group">
+          <label for="oldPricePerKyat">စနစ်ဟောင်း ၁ ကျပ်သား ပေါက်ဈေး (ကျပ်)</label>
+          <input type="number" id="oldPricePerKyat" value="100000" step="1000" min="1">
+          <span class="input-hint">16.606 g အခြေခံ ဈေးနှုန်း</span>
+        </div>
+
+        <div class="form-group">
+          <label for="newPricePerKyat">စနစ်သစ် ၁ ကျပ်သား ပေါက်ဈေး (ကျပ်)</label>
+          <input type="number" id="newPricePerKyat" value="98334" step="1000" min="1">
+          <span class="input-hint">16.329325 g အခြေခံ ဈေးနှုန်း</span>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div class="form-group">
+          <label for="puritySelect">ရွှေအရည်အသွေး (Purity)</label>
+          <select id="puritySelect">
+            <option value="16" selected>၁၆ ပဲရည် (အခေါက်)</option>
+            <option value="15">၁၅ ပဲရည်</option>
+            <option value="14">၁၄ ပဲရည်</option>
+          </select>
+          <span class="input-hint">၁၆ ပဲအခေါက်တွင် ပုံမှန်အလျော့တွက်မရှိပါ</span>
+        </div>
+
+        <div class="form-group">
+          <label for="deductionPercent">အလျော့တွက် ရာခိုင်နှုန်း (%)</label>
+          <input type="number" id="deductionPercent" value="0" step="0.5" min="0" max="50">
+          <span class="input-hint">အလျော့တွက်မဖြတ်ပါက 0 ထားပါ</span>
+        </div>
+
+        <div class="form-group">
+          <label for="shopGramPrice">ဆိုင်ကပေးမည့် ၁ ဂရမ် ပြန်ဝယ်ဈေး (ကျပ်)</label>
+          <input type="number" id="shopGramPrice" value="6022" step="10" min="1">
+          <span class="input-hint">ဆိုင်ရှင်ပြောသော ၁ ဂရမ်ဈေးဖြင့် တိုက်စစ်ရန်</span>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-sync" id="syncNewPriceBtn">စနစ်ဟောင်းဈေးမှ စနစ်သစ် ညီမျှဈေး ထည့်တွက်ရန်</button>
+        <button type="button" class="btn-sync" id="syncGramPriceBtn">စနစ်ဟောင်း ၁ ဂရမ် ညီမျှဈေး ထည့်တွက်ရန်</button>
+        <button type="button" class="btn-sync" data-ded="0">၁၆ ပဲ အခေါက် (0%)</button>
+        <button type="button" class="btn-sync" data-ded="3">အလျော့တွက် 3%</button>
+        <button type="button" class="btn-sync" data-ded="5">အလျော့တွက် 5%</button>
+      </div>
+
+      <div class="purity-note" id="purityNote">
+        မှတ်ချက် — ၁၆ ပဲရည် (အခေါက်) ရွှေများတွင် ပုံမှန်အားဖြင့် အလျော့တွက် (0%) မရှိပါ။
+      </div>
+
+      <div class="spec-bar">
+        <span><strong>မူလရွှေသား:</strong> <span id="actualGrams">16.6060</span> g (≈ <span id="actualYway">162.05</span> ရွေး)</span>
+        <span><strong>အလျော့တွက်နုတ်ပြီး အသားတင်:</strong> <span id="netGrams">16.6060</span> g (≈ <span id="netYway">162.05</span> ရွေး)</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">၂။ ပြန်ရောင်းချိန် အခြေအနေ ၄ မျိုး နှိုင်းယှဉ်ချက်</div>
+
+      <div class="scenario-box fair">
+        <div class="scenario-header">
+          <span class="scenario-title">အခြေအနေ (က) — စနစ်ဟောင်းအတိုင်း ပြန်ဝယ်ခြင်း</span>
+          <span class="badge">အမှန် / မျှတ</span>
+        </div>
+        <div class="amount-row">ရရှိမည့်ငွေ: <span id="s1Total">100,000</span> ကျပ်</div>
+        <div class="detail-text">
+          အရည်အသွေး: <strong class="purity-echo">၁၆ ပဲရည် (အခေါက်)</strong> | အလျော့တွက် <span class="ded-echo">0</span>% နုတ်ပြီး စနစ်ဟောင်း ဈေးနှုန်းဖြင့် တွက်ထားပါတယ်။ (၁ ဂရမ် ကျသင့်ငွေ: <span id="s1PerGram">6,022</span> ကျပ်)
+        </div>
+      </div>
+
+      <div class="scenario-box benefit">
+        <div class="scenario-header">
+          <span class="scenario-title">အခြေအနေ (ခ) — စနစ်သစ် ကျပ်သားအဖြစ် ပြောင်းတွက်ဝယ်ခြင်း</span>
+          <span class="badge">အမှန် / နှိုင်းယှဉ်</span>
+        </div>
+        <div class="amount-row">ရရှိမည့်ငွေ: <span id="s2Total">100,000</span> ကျပ် (<span id="s2Diff">0</span> ကျပ်)</div>
+        <div class="detail-text">
+          အလျော့တွက်နုတ်ပြီး <span class="net-g-echo">16.6060</span> g သည် စနစ်သစ်အရ <strong><span id="s2NewKyat">1.0169</span> ကျပ်သား</strong> ဖြစ်ပြီး စနစ်သစ်ဈေးဖြင့် တွက်ထားပါတယ်။ (၁ ဂရမ် ကျသင့်ငွေ: <span id="s2PerGram">6,022</span> ကျပ်)
+        </div>
+      </div>
+
+      <div class="scenario-box loss">
+        <div class="scenario-header">
+          <span class="scenario-title">အခြေအနေ (ဂ) — စနစ်သစ်ဈေးပေးပြီး စနစ်ဟောင်းချိန်ဖြင့် ဖြတ်ဝယ်ခြင်း</span>
+          <span class="badge">အရှုံး / နစ်နာ</span>
+        </div>
+        <div class="amount-row">ရရှိမည့်ငွေ: <span id="s3Total">98,334</span> ကျပ် (<span id="s3Diff">-1,666</span> ကျပ်)</div>
+        <div class="detail-text">
+          <strong>သတိထားရန်!</strong> စနစ်သစ်ဈေး (နိမ့်သောဈေး) ဖြင့်သာ ပြန်ဝယ်ပြီး စနစ်ဟောင်းချိန်အတိုင်း ပေါင်းဖြတ်ပါက <strong><span id="s3LostGrams">0.2767</span> g (≈ <span id="s3LostYway">2.70</span> ရွေး)</strong> အတွက် နစ်နာပါမယ်။
+        </div>
+      </div>
+
+      <div class="scenario-box custom-check">
+        <div class="scenario-header">
+          <span class="scenario-title">အခြေအနေ (ဃ) — ဆိုင်ကပေးသော ၁ ဂရမ်ဈေးဖြင့် တိုက်စစ်ချက်</span>
+          <span class="badge" id="s4StatusBadge">ညီမျှပါသည်</span>
+        </div>
+        <div class="amount-row">ရရှိမည့်ငွေ: <span id="s4Total">100,000</span> ကျပ် (<span id="s4Diff">0</span> ကျပ်)</div>
+        <div class="detail-text">
+          အသားတင်အလေးချိန် <strong><span class="net-g-echo">16.6060</span> g</strong> × ဆိုင်ပေးဈေး <strong><span id="s4GramPriceEcho">6,022</span> ကျပ်/ဂရမ်</strong> ဖြင့် တွက်ထားပါတယ်။ (အခြေအနေ (က) နှင့် နှိုင်းယှဉ်ချက် — <strong id="s4StatusText">ညီမျှပါသည်</strong>)
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-title">၃။ ဖောက်သည် (Customer) အတွက် အကျဉ်းချုပ် စစ်ဆေးနည်း</div>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>စစ်ဆေးရမည့်အချက်</th>
+            <th>စနစ်ဟောင်း</th>
+            <th>စနစ်သစ်</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>၁ ကျပ်သား အလေးချိန်</td>
+            <td>16.606 g</td>
+            <td>16.329325 g</td>
+          </tr>
+          <tr>
+            <td>ရွှေအရည်အသွေး / အလျော့တွက် (<span class="ded-echo">0</span>%)</td>
+            <td colspan="2"><strong class="purity-echo">၁၆ ပဲရည် (အခေါက်)</strong> — <span id="tblDedGrams">0.0000</span> g (≈ <span id="tblDedYway">0.00</span> ရွေး)</td>
+          </tr>
+          <tr>
+            <td>အသားတင် <span class="net-g-echo">16.6060</span> g ၏ ကျပ်သားတန်ဖိုး</td>
+            <td><span id="tblOldKyat">1.0000</span> ကျပ်သား</td>
+            <td><span id="tblNewKyat">1.0169</span> ကျပ်သား</td>
+          </tr>
+          <tr>
+            <td>ပြန်ရောင်းချိန် မေးရမည့်မေးခွန်း</td>
+            <td colspan="2"><strong>"စကေးပေါ်မှာ ဘယ်နှစ်ဂရမ် ထွက်လဲ၊ အလျော့တွက် ဘယ်နှစ်ရာခိုင်နှုန်း ဖြတ်လဲ၊ ၁ ဂရမ် ဘယ်နှစ်ကျပ်နဲ့ ပြန်ဝယ်လဲ"</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      © 2026 Zaw Aung Htut. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    const OLD_GRAMS_PER_KYAT = 16.606;
+    const NEW_GRAMS_PER_KYAT = 16.329325;
+    const GRAMS_PER_YWAY = 0.276675 / 2.7;
+
+    const kyatInput = document.getElementById('kyatWeight');
+    const oldPriceInput = document.getElementById('oldPricePerKyat');
+    const newPriceInput = document.getElementById('newPricePerKyat');
+    const puritySelect = document.getElementById('puritySelect');
+    const deductionInput = document.getElementById('deductionPercent');
+    const shopGramPriceInput = document.getElementById('shopGramPrice');
+    const syncNewPriceBtn = document.getElementById('syncNewPriceBtn');
+    const syncGramPriceBtn = document.getElementById('syncGramPriceBtn');
+    const dedPresetBtns = document.querySelectorAll('button[data-ded]');
+
+    function formatMMK(num) {
+      return Math.round(num).toLocaleString('en-US');
+    }
+
+    function formatDiff(num) {
+      const rounded = Math.round(num);
+      return (rounded > 0 ? '+' : '') + rounded.toLocaleString('en-US');
+    }
+
+    function gramsToYway(grams) {
+      return grams / GRAMS_PER_YWAY;
+    }
+
+    function updatePurityNote() {
+      const purity = puritySelect.value;
+      const noteEl = document.getElementById('purityNote');
+      if (purity === '16') {
+        noteEl.textContent = 'မှတ်ချက် — ၁၆ ပဲရည် (အခေါက်) ရွှေများတွင် ပုံမှန်အားဖြင့် အလျော့တွက် (0%) မရှိပါ။';
+      } else if (purity === '15') {
+        noteEl.textContent = 'မှတ်ချက် — ၁၅ ပဲရည် ရွှေများတွင် ဆိုင်မူဝါဒအလိုက် အလျော့တွက် ပါဝင်နိုင်ပါသည်။';
+      } else {
+        noteEl.textContent = 'မှတ်ချက် — ၁၄ ပဲရည် လက်ဝတ်ရတနာများတွင် အလျော့တွက်နှင့် ပြန်ဝယ်ဈေး နှုန်းထားကို သေချာစစ်ဆေးပါ။';
+      }
+    }
+
+    function calculate() {
+      const kyat = parseFloat(kyatInput.value) || 0;
+      const oldPrice = parseFloat(oldPriceInput.value) || 0;
+      const newPrice = parseFloat(newPriceInput.value) || 0;
+      const deductionPct = Math.min(Math.max(parseFloat(deductionInput.value) || 0, 0), 100);
+      const shopGramPrice = parseFloat(shopGramPriceInput.value) || 0;
+      const purityText = puritySelect.options[puritySelect.selectedIndex].text;
+
+      const grossGrams = kyat * OLD_GRAMS_PER_KYAT;
+      const dedGrams = grossGrams * (deductionPct / 100);
+      const netGrams = grossGrams - dedGrams;
+      const netOldKyat = netGrams / OLD_GRAMS_PER_KYAT;
+      const netNewKyat = netGrams / NEW_GRAMS_PER_KYAT;
+
+      const s1Total = netOldKyat * oldPrice;
+      const s1PerGram = oldPrice / OLD_GRAMS_PER_KYAT;
+
+      const s2Total = netNewKyat * newPrice;
+      const s2Diff = s2Total - s1Total;
+      const s2PerGram = newPrice / NEW_GRAMS_PER_KYAT;
+
+      const s3Total = netOldKyat * newPrice;
+      const s3Diff = s3Total - s1Total;
+      const lostGrams = netOldKyat * (OLD_GRAMS_PER_KYAT - NEW_GRAMS_PER_KYAT);
+
+      const s4Total = netGrams * shopGramPrice;
+      const s4Diff = s4Total - s1Total;
+
+      document.getElementById('actualGrams').textContent = grossGrams.toFixed(4);
+      document.getElementById('actualYway').textContent = gramsToYway(grossGrams).toFixed(2);
+      document.getElementById('netGrams').textContent = netGrams.toFixed(4);
+      document.getElementById('netYway').textContent = gramsToYway(netGrams).toFixed(2);
+
+      document.querySelectorAll('.ded-echo').forEach(el => el.textContent = deductionPct);
+      document.querySelectorAll('.net-g-echo').forEach(el => el.textContent = netGrams.toFixed(4));
+      document.querySelectorAll('.purity-echo').forEach(el => el.textContent = purityText);
+
+      document.getElementById('s1Total').textContent = formatMMK(s1Total);
+      document.getElementById('s1PerGram').textContent = formatMMK(s1PerGram);
+
+      document.getElementById('s2Total').textContent = formatMMK(s2Total);
+      document.getElementById('s2Diff').textContent = formatDiff(s2Diff);
+      document.getElementById('s2NewKyat').textContent = netNewKyat.toFixed(4);
+      document.getElementById('s2PerGram').textContent = formatMMK(s2PerGram);
+
+      document.getElementById('s3Total').textContent = formatMMK(s3Total);
+      document.getElementById('s3Diff').textContent = formatDiff(s3Diff);
+      document.getElementById('s3LostGrams').textContent = lostGrams.toFixed(4);
+      document.getElementById('s3LostYway').textContent = gramsToYway(lostGrams).toFixed(2);
+
+      document.getElementById('s4Total').textContent = formatMMK(s4Total);
+      document.getElementById('s4Diff').textContent = formatDiff(s4Diff);
+      document.getElementById('s4GramPriceEcho').textContent = formatMMK(shopGramPrice);
+
+      const roundedDiff4 = Math.round(s4Diff);
+      const statusBadge = document.getElementById('s4StatusBadge');
+      const statusText = document.getElementById('s4StatusText');
+      if (roundedDiff4 > 0) {
+        statusBadge.textContent = 'ပိုရပါသည်';
+        statusText.textContent = 'ပိုရပါသည်';
+      } else if (roundedDiff4 < 0) {
+        statusBadge.textContent = 'လျော့နည်းပါသည်';
+        statusText.textContent = 'လျော့နည်းပါသည်';
+      } else {
+        statusBadge.textContent = 'ညီမျှပါသည်';
+        statusText.textContent = 'ညီမျှပါသည်';
+      }
+
+      document.getElementById('tblDedGrams').textContent = dedGrams.toFixed(4);
+      document.getElementById('tblDedYway').textContent = gramsToYway(dedGrams).toFixed(2);
+      document.getElementById('tblOldKyat').textContent = netOldKyat.toFixed(4);
+      document.getElementById('tblNewKyat').textContent = netNewKyat.toFixed(4);
+
+      dedPresetBtns.forEach(btn => {
+        btn.classList.toggle('active', parseFloat(btn.dataset.ded) === deductionPct);
+      });
+
+      updatePurityNote();
+    }
+
+    syncNewPriceBtn.addEventListener('click', () => {
+      const oldPrice = parseFloat(oldPriceInput.value) || 0;
+      newPriceInput.value = Math.round((oldPrice / OLD_GRAMS_PER_KYAT) * NEW_GRAMS_PER_KYAT);
+      calculate();
+    });
+
+    syncGramPriceBtn.addEventListener('click', () => {
+      const oldPrice = parseFloat(oldPriceInput.value) || 0;
+      shopGramPriceInput.value = Math.round(oldPrice / OLD_GRAMS_PER_KYAT);
+      calculate();
+    });
+
+    dedPresetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        deductionInput.value = btn.dataset.ded;
+        calculate();
+      });
+    });
+
+    puritySelect.addEventListener('change', () => {
+      if (puritySelect.value === '16') {
+        deductionInput.value = 0;
+      }
+      calculate();
+    });
+
+    [kyatInput, oldPriceInput, newPriceInput, deductionInput, shopGramPriceInput].forEach(el => {
+      el.addEventListener('input', calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
